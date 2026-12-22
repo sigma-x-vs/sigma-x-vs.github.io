@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+}
+@theme {
+  --color-ink: #09090b;
+  --color-card: #111114;
+  --color-raise: #18181c;
+  --color-line: #1f2937;
+  --color-text: #fafafa;
+  --color-soft: #a1a1aa;
+  --color-live: #10b981;
+  --color-cyan: #38bdf8;
+  --color-stop: #fb7185;
+  --animate-blink: blink 1.1s steps(1) 12;
+  --animate-ping-slow: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-token: token 0.6s ease-out both;
+  --animate-pop: pop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-sweep: sweep 5s linear infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes ping-slow { 70%, 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes token { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(-10px) scale(0.96); } }
+@keyframes sweep { to { transform: rotate(1turn); } }
+
+@layer base {
+  html { background: var(--color-ink); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }
+  [tabindex="-1"]:focus { outline: none; }
+  ::selection { background: rgb(16 185 129 / 0.35); }
+  button { cursor: pointer; }
+}
+
+.dots { background-image: radial-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1.4px); background-size: 26px 26px; }
+.dots-live { background-image: radial-gradient(#10b981 1.2px, transparent 1.7px); background-size: 26px 26px; }
+
+/* The visitor asked for less motion, in the system settings or with the button in the footer. */
+html[data-still] { scroll-behavior: auto; }
+html[data-still] *, html[data-still] *::before, html[data-still] *::after { animation: none !important; transition: none !important; }
+html[data-still] .animate-token { opacity: 0; }
