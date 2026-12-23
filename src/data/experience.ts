@@ -45,6 +45,6 @@ export const education = [
 
 export const awards = [
   { name: "Jade Apex Annual Award", when: "FY2026" },
-  { name: "Jade Steadfast Award", when: "Q4 FY2026" },
+  { name: "Jade Steadfast Award", when: "Q4 2025" },
   { name: "Most Valuable Player", when: "November 2023" },
 ];
