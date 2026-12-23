@@ -1,1 +1,0 @@
-Vishal Sonwane, AI Engineer, beside a five-step agent pipeline: query, RAG, agent, guardrails and chat
